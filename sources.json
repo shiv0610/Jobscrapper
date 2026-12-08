@@ -1,0 +1,19 @@
+[
+  {"company":"Paytm","type":"lever","board":"paytm"},
+  {"company":"Paytm Payments Services","type":"lever","board":"paytmpayments"},
+  {"company":"Insurity India","type":"greenhouse","board":"insurityindia"},
+  {"company":"ShyftLabs","type":"lever","board":"shyftlabs"},
+  {"company":"Sopra Steria India","type":"smartrecruiters","board":"SopraSteria1"},
+  {"company":"Better Mortgage","type":"ashby","board":"better-mortgage"},
+  {"company":"Innovaccer Analytics","type":"workable","board":"innovaccer-analytics"},
+  {"company":"ixigo","type":"smartrecruiters","board":"Ixigo"},
+  {"company":"Nagarro","type":"smartrecruiters","board":"Nagarro1"},
+  {"company":"Graviton Research Capital","type":"greenhouse","board":"gravitonresearchcapital"},
+  {"company":"AiDASH","type":"greenhouse","board":"aidashinc"},
+  {"company":"Enterpret","type":"greenhouse","board":"enterpret"},
+  {"company":"Instawork","type":"greenhouse","board":"instawork"},
+  {"company":"Konovo","type":"greenhouse","board":"konovo"},
+  {"company":"Sarvam","type":"ashby","board":"sarvam"},
+  {"company":"Composio","type":"ashby","board":"composio"},
+  {"company":"Acceldata","type":"lever","board":"acceldata"}
+]

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NCR Job Tracker</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="brand">
+        <img src="/icon.svg" width="44" height="44" alt="">
+        <div><p class="eyebrow">DELHI NCR &amp; BANGALORE</p><h1>Job Tracker</h1></div>
+      </div>
+      <div class="refresh">
+        <button id="refresh" class="primary">Refresh jobs</button>
+        <p id="checked" role="status"></p>
+      </div>
+    </header>
+
+    <section class="resume-bar" aria-label="Resume profile">
+      <div><h2>My resume</h2><p id="resume-summary" class="muted">No resume added</p></div>
+      <div class="actions">
+        <input type="file" id="resume-file" accept=".pdf,.docx,.txt" hidden>
+        <button id="resume-upload" type="button">Add resume</button>
+        <button id="resume-remove" type="button" hidden>Remove</button>
+      </div>
+      <p id="resume-message" role="status" hidden></p>
+    </section>
+
+    <nav id="tabs" aria-label="Job views">
+      <button type="button" data-view="all" aria-pressed="true">Find jobs <span id="count-all"></span></button>
+      <button type="button" data-view="today" aria-pressed="false">New today <span id="count-today"></span></button>
+      <button type="button" data-view="saved" aria-pressed="false">Saved <span id="count-saved"></span></button>
+      <button type="button" data-view="applied" aria-pressed="false">Applied <span id="count-applied"></span></button>
+    </nav>
+
+    <section class="filters" aria-label="Filters">
+      <label>Location<select id="area"><option value="Noida">Noida &amp; Greater Noida</option><option value="NCR">All Delhi NCR</option><option value="Rest of NCR">Rest of Delhi NCR</option><option value="Bangalore">Bangalore / Bengaluru</option><option value="all">All locations</option></select></label>
+      <label>Role<select id="category"><option value="all">All roles</option></select></label>
+      <label>Experience<select id="level"><option value="all">All experience levels</option><option>Internship</option><option>Entry level</option><option>Check experience</option></select></label>
+      <label>Search<input id="search" type="search" placeholder="Role, company or skill"></label>
+    </section>
+
+    <section aria-label="Jobs" class="results">
+      <div class="results-head">
+        <h2 id="result-count" aria-live="polite">Loading jobs</h2>
+        <label class="sort">Sort by <select id="sort"><option value="fit" id="fit-label">Best fit</option><option value="latest">Recently found</option></select></label>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div id="jobs"></div>
+      <button id="more" type="button" hidden>Show more jobs</button>
+    </section>
+
+    <footer>
+      <div>
+        <h2>Search more job boards</h2>
+        <p id="board-search" class="muted" aria-live="polite"></p>
+        <div class="links">
+          <a id="linkedin" href="https://www.linkedin.com/jobs/search/?keywords=internship&location=Noida%2C%20Uttar%20Pradesh%2C%20India&f_TPR=r604800" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a id="naukri" href="https://www.naukri.com/internship-jobs-in-noida" target="_blank" rel="noopener noreferrer">Naukri ↗</a>
+          <a id="internshala" href="https://internshala.com/internships/internship-in-noida/" target="_blank" rel="noopener noreferrer">Internshala ↗</a>
+          <a id="indeed" href="https://in.indeed.com/jobs?q=internship&l=Noida%2C+Uttar+Pradesh&fromage=7" target="_blank" rel="noopener noreferrer">Indeed ↗</a>
+        </div>
+      </div>
+      <details><summary>Employer feed status</summary><ul id="sources"></ul></details>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="detail-title">
+    <form method="dialog" class="close"><button aria-label="Close job details">×</button></form>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta" class="muted"></p>
+    <p id="detail-match" class="muted" hidden></p>
+    <p id="description"></p>
+    <form id="edit">
+      <label>Status<select id="status"><option value="new">New</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="rejected">Hidden</option></select></label>
+      <label>Notes<textarea id="notes" rows="3" maxlength="4000"></textarea></label>
+      <button class="primary">Save changes</button>
+      <span id="edit-error" role="status"></span>
+    </form>
+  </dialog>
+</body>
+</html>
